@@ -16,9 +16,12 @@ weights) and is scored by its decided macro F1; the candidate with the best mean
 score over the two configurations is kept. The model is not refitted afterwards,
 so calibration and thresholds belong to the model that is evaluated.
 
-Confirmatory contrast (``propuesta_proyecto_v2.md`` §5.10): the learner is one
-more hyperparameter. In each fold the learner with the best validation score is
-chosen, without looking at the evaluated year, and the mean difference in macro
+Confirmatory contrast: the learner is treated as one more hyperparameter.
+Choosing the learner or its hyperparameters on the year a fold evaluates would
+reuse those data and bias the estimate of performance (Varma & Simon, 2006). In
+each fold the learner and its hyperparameters are therefore chosen together on
+the validation year, by the mean decided macro F1 of the two configurations, so
+that the baseline and the enriched model share them. The mean difference in macro
 F1 over the folds is tested with a paired bootstrap that resamples days within
 each fold, because crashes of the same day share the weather. The difference is
 read against a pre-specified equivalence margin of 0.01 with its 90% interval.
@@ -26,14 +29,16 @@ The differences in log loss and fatal-class PR-AUC are secondary contrasts, the
 folds that do not evaluate 2025 are reported apart as a sensitivity, and each
 of the four learners is reported with Holm's correction.
 
-Results do not depend on the hardware: the tuning budget is a parameter of the
-study with fixed defaults, all randomness is seeded, LightGBM runs in its
-deterministic mode, XGBoost uses a fixed number of threads (its subsampling
-depends on it) and is refused on a machine that offers fewer cores, and Random
-Forest predicts on one thread. Every run writes next to its results the commit
-and tag, the installed packages, the budget and seed, the hardware and thread
-settings, the hashes of its inputs and of the predictions it wrote, the canary
-of the session and the run time.
+Within one class of machine the results are exactly reproducible: the tuning
+budget is a parameter of the study with fixed defaults, all randomness is seeded,
+LightGBM runs in its deterministic mode, XGBoost uses a fixed number of threads
+(its subsampling depends on it) and is refused on a machine that offers fewer
+cores, and Random Forest predicts on one thread. On another processor, the
+logistic regression and Random Forest reproduce their predictions, whereas
+LightGBM and XGBoost may not. Every run therefore writes next to its results
+the commit and tag, the installed packages, the budget and seed, the processor,
+the hardware and thread settings, the hashes of its inputs and of the
+predictions it wrote, the canary of the session and the run time.
 
 Sensitivity analyses change one decision each and keep everything else: the
 training window, the weather mark, raw weather, independent hyperparameters, the
@@ -63,6 +68,15 @@ up to 2024 and validated on 2025, written under its own label so that it cannot
 overwrite the results of the folds, and contrasted as a single period. No other
 run evaluates 2026, and the test is refused for a learner that already has the
 results of a test run, whatever their budget, seed or options.
+
+References
+----------
+Lakens, D., Scheel, A. M., & Isager, P. M. (2018). Equivalence testing for
+    psychological research: A tutorial. Advances in Methods and Practices in
+    Psychological Science, 1(2), 259-269. https://doi.org/10.1177/2515245918770963
+Varma, S., & Simon, R. (2006). Bias in error estimation when using
+    cross-validation for model selection. BMC Bioinformatics, 7, 91.
+    https://doi.org/10.1186/1471-2105-7-91
 """
 
 import argparse
@@ -148,11 +162,13 @@ MIN_CATEGORY_FREQUENCY: int = 20
 # synthetic crash falls between the two values.
 BINARY_FEATURES: Tuple[str, ...] = ("fin_de_semana", "es_feriado", "lluvia_flag")
 
-# Smallest difference in macro F1 of interest (equivalence margin), fixed on
-# 25-oct-2026 before any result of the decision stage was seen
-# (propuesta_proyecto_v2.md §5.10). The weather is declared equivalent to no
-# contribution when the 90% interval of the difference lies inside
-# (-margin, +margin), which is the two one-sided tests procedure at 5%.
+# Smallest difference in macro F1 of interest (equivalence margin), fixed after a
+# preliminary run without the decision stage and before the confirmatory run. No
+# margin has been published for this metric in crash-severity classification:
+# 0.01 of macro F1 is 0.03 of the F1 of a single class. The weather is declared
+# equivalent to no contribution when the 90% interval of the difference lies
+# inside (-margin, +margin), which is the two one-sided tests procedure at 5%
+# (Lakens et al., 2018).
 EQUIVALENCE_MARGIN: float = 0.01
 
 # Statistics of the paired contrast: the primary one (macro F1 of the decided
