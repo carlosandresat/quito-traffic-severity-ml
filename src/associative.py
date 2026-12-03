@@ -1,4 +1,4 @@
-"""Associative analysis of weather and crash severity (second specific objective).
+"""Associative analysis of weather and crash severity.
 
 Separate from the predictive comparison: an adjusted multinomial logistic
 regression of severity on one weather exposure at a time, with property damage
@@ -6,9 +6,10 @@ only as the reference category, so that each exposure yields two odds ratios
 (injury against property damage and fatal against property damage).
 
 - Adjustment set: hour, weekday, month, nearest station and year. The control
-  entity is not adjusted for: within the same 2 km cell, a fatal crash is about
-  three times as likely to be recorded by the national police as a non-fatal
-  one (Mantel-Haenszel odds ratio 2.5-3.1 over cells, cells × hour and cells ×
+  entity is not adjusted for: within the same spatial cell, a fatal crash is
+  about three times as likely to be recorded by the national police as a
+  non-fatal one (Mantel-Haenszel odds ratio between 2.5 and 3.1 over four
+  stratifications: 5 km cells, 2 km cells, 2 km cells × hour and cells ×
   weekday × hour, 2019-2024), so the entity depends on the outcome beyond
   location and adjusting for it would condition on a consequence of severity.
   It enters only a sensitivity model.
@@ -20,15 +21,15 @@ only as the reference category, so that each exposure yields two odds ratios
 - Window 2019-2024 (no validation or test data), unlike the predictive
   models, which are fitted from 2017. The odds ratios are conditional on the
   crash having occurred and been recorded, and the recording of non-fatal
-  crashes changed in 2019 (auditorias/D_deriva_registro.md): mixing both
+  crashes changed in 2019 (docs/data_quality.md, section 8): mixing both
   regimes would mix two selection mechanisms in the same estimate.
 - The window restricts the crashes, not the meteorological series: the
   anomalies of the continuous exposures are departures from the station
   climatology of the hourly series from 2017 to 2024.
 - The main table uses the weather of the crash-hour mark and includes the 14
-  national police records of December 2024, as it was first run. Each
-  sensitivity changes one decision, keeps the seven exposures and applies its
-  own Holm correction: the weather of the previous hourly mark, which is the
+  national police records of December 2024 (docs/data_quality.md, section 14).
+  Each sensitivity changes one decision, keeps the seven exposures and applies
+  its own Holm correction: the weather of the previous hourly mark, which is the
   one the predictive models use; rain defined as any precipitation in the
   hour, which adds the hours with one step of the gauge (0.1 mm); the months
   without valid source data left out; and the adjustment for the control

@@ -26,9 +26,9 @@ dependence of the result on choices of the procedure.
 ``mixture``
     Combination of the runs that differ only in the training seed.
 ``readings``
-    The pre-specified readings of the 2026 test (plan §C.1) and of the minimal
-    baselines (§C.2), from the contrasts of the runs and the summaries of
-    ``refit``.
+    The pre-specified readings of the 2026 test and of the minimal baselines
+    (see ``fixed_readings``), from the contrasts of the runs and the summaries
+    of ``refit``.
 
 The resampling generator is ``default_rng([seed, fold, replicate])`` with the
 seed of the study, whatever the training seed of the run, so that every run of
@@ -61,7 +61,9 @@ from src.train_models import (CONFIGS, EQUIVALENCE_MARGIN, MODELS, RANDOM_STATE,
                               contrast_reading, selected_candidates)
 
 REPLICATES: int = 1000
-# Replicates of every seed in the seed mixture (plan §B.4).
+# Replicates of every seed in the seed mixture: every seed contributes the same
+# number, drawn on the same resampled days, so that each seed weighs the same in
+# the pooled interval.
 MIXTURE_REPLICATES: int = 400
 CONDITIONAL_REPLICATES: int = 2000
 EVERYTHING: Tuple[str, str] = ("all", "all")
@@ -473,7 +475,8 @@ def _replicate_fold(task: Tuple[int, List[int], int]) -> Tuple[List[tuple], List
 
     In replicate 0 every refitted rule is also fitted with ``DecisionRule.fit``,
     the reference of the decision stage, and must give the same temperature,
-    weights and decisions (plan §B.3).
+    weights and decisions, which checks the vectorized weight search against
+    the reference implementation of the decision stage.
     """
     fold_id, replicates, seed = task
     run, rules = _STATE["run"], _STATE["rules"]
@@ -1083,8 +1086,9 @@ def run_commit(label: str, report_dir: Path) -> str:
 def same_commit(labels: Sequence[str], report_dir: Path) -> str:
     """The single commit that trained every run of a seed mixture.
 
-    Guards against mixing runs of different campaigns that share a label, such
-    as the main run of 30 October and the seeds of the frozen campaign.
+    Guards against pooling runs that share a label but were trained by
+    different versions of the code, for instance a run repeated after a change
+    of the code and the additional seeds of the same specification.
 
     Raises
     ------
@@ -1186,7 +1190,9 @@ def seed_mixture(labels: Sequence[str], report_dir: Path,
 
 
 # Row of the summary of ``refit`` whose 95% interval the readings of the 2026 test
-# and of the minimal baselines use (plan §C.1; addendum 1, §3).
+# and of the minimal baselines use: the decision rule refitted and the learner
+# reselected in every replicate, with the validation and the evaluated days
+# resampled separately.
 READING_CONTRAST: str = "learner reselected in each replicate; rule refitted"
 
 
@@ -1232,11 +1238,19 @@ def fixed_readings(label: str, report_dir: Path, replicates: int = REPLICATES) -
     of ``refit`` with ``replicates`` replicates, and the difference is the
     pre-specified one of each run.
 
-    - §C.1: ``holdout_compatibility`` of the interval of the 2026 test and the
-      pre-specified difference of the folds of ``label``.
-    - §C.2: ``baseline_reading`` of each minimal baseline, whose difference is
-      the full baseline minus the minimal one (addendum 1, §3), and the row of
-      the smaller of the two differences, which the text uses.
+    - 2026 test (``holdout_compatibility``): compatible with the folds if its
+      interval contains the pre-specified difference of the folds of
+      ``label``. The test is descriptive and does not change the conclusion of
+      the folds.
+    - Minimal baselines (``baseline_reading``): in a minimal-baseline run the
+      configuration 'base' is the minimal set and 'enriched' is the full
+      baseline, so the difference d of the run is the full baseline minus the
+      minimal one. The full baseline is 'clearly above' a minimal set when the
+      95% interval of d excludes zero from above and d is at least
+      ``BASELINE_CLEAR_MARGIN``, 'slightly above' when the interval excludes
+      zero and d is smaller, 'below' when the interval lies below zero, and
+      'not distinguished' when it contains zero. A last row reads the smaller
+      of the two differences, which the text uses.
 
     A reading whose runs or summaries are missing is left out, and the folds
     of ``label`` are always required.

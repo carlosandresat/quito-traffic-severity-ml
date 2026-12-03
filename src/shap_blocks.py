@@ -12,12 +12,19 @@ and nothing is computed unless it reproduces the saved probabilities. If the
 selected learner is the logistic regression, the best tree learner of that fold
 on validation is used instead.
 
-The attributions are path-dependent TreeSHAP values on the output of each
-learner: the probability for Random Forest and the margin for LightGBM and
-XGBoost. Since those scales differ, the share of each block is computed within
-each fold, reported by fold and averaged over the folds; SHAP values of different
-folds are never added. The rows are the evaluated year of each fold. The test
-period of 2026 is never used: the module refuses a test run.
+The attributions are path-dependent TreeSHAP values (Lundberg et al., 2020) on
+the output of each learner: the probability for Random Forest and the margin
+for LightGBM and XGBoost. Since those scales differ, the share of each block is
+computed within each fold, reported by fold and averaged over the folds; SHAP
+values of different folds are never added. The rows are the evaluated year of
+each fold. The test period of 2026 is never used: the module refuses a test run.
+
+References
+----------
+Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B.,
+    Katz, R., Himmelfarb, J., Bansal, N., & Lee, S.-I. (2020). From local
+    explanations to global understanding with explainable AI for trees. Nature
+    Machine Intelligence, 2(1), 56-67. https://doi.org/10.1038/s42256-019-0138-9
 """
 
 import argparse
