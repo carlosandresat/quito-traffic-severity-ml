@@ -50,14 +50,15 @@ VEHICLE_COLUMNS: List[str] = [
 
 # Value written by the hour parser when the source hour cannot be read at all.
 # Records that take it are flagged in 'hora_sintetica' instead of being confused
-# with genuine midday crashes (auditorias/C_auditoria_ant.md, section 1.4).
+# with genuine midday crashes: 255 crashes of the corpus are recorded at 12:00,
+# and only 1 of them has an unreadable source hour.
 DEFAULT_HOUR: int = 12
 DEFAULT_TIME: str = "12:00"
 
 # In the 2024 workbook, the December block of the municipal traffic agencies
 # carries, row by row, the coordinates of the first 827 records of January 2024;
 # the original locations are not present in any available source and cannot be
-# reconstructed (auditorias/I_diciembre_2024.md). The national blocks (ATM, CTE
+# reconstructed (docs/data_quality.md, section 4). The national blocks (ATM, CTE
 # and the national police) are unaffected. These coordinates are invalidated
 # before the spatial filter, which then discards the affected records: December
 # 2024 is a month without valid georeferencing, like October-December 2023.
@@ -74,8 +75,7 @@ MAX_CROSS_MONTH_COORDINATE_COPY_SHARE: float = 0.01
 # In March 2020, the ANT source overwrites 'TIPO_DE_SINIESTRO', 'CAUSA_PROBABLE'
 # and 'CODIGO_CAUSA' for every control entity at once: 221 of 226 Quito records
 # collapse to 'ARROLLAMIENTOS' and all 226 share one cause text and one code,
-# nationally 93.00% and 99.54% (auditorias/G_dictamen_preparacion_modelado.md,
-# section 12). Severity is unaffected because it derives from 'LESIONADOS' and
+# nationally 93.00% and 99.54% (docs/data_quality.md, section 5). Severity is unaffected because it derives from 'LESIONADOS' and
 # 'FALLECIDOS', which the overwrite does not touch. The three taxonomy columns
 # are masked to NaN for this month; no record is dropped.
 MASKED_TAXONOMY_MONTH: str = "2020-03"
@@ -257,10 +257,10 @@ def flag_clustered_coordinates(df: pd.DataFrame) -> pd.DataFrame:
     """Flags crashes whose exact coordinate is shared with at least one other crash.
 
     Repeated exact coordinates indicate geocoding to an administrative centroid
-    rather than the crash site: the twenty most repeated points carry between 22
-    and 151 distinct street addresses, the phenomenon collapses after April 2022
-    and fatality is lower at those points (auditorias/C_auditoria_ant.md, section
-    1.3). The flag supports stratified sensitivity analyses; it is not a measure
+    rather than the crash site: the twenty most repeated points gather 47 to 179
+    crashes each and carry between 22 and 151 distinct street addresses, the
+    phenomenon collapses after March 2022, and the fatal share is 4.15% at shared
+    coordinates against 6.42% elsewhere (docs/data_quality.md, section 7). The flag supports stratified sensitivity analyses; it is not a measure
     of road risk.
 
     Parameters
@@ -529,7 +529,7 @@ def ingest_ant_xlsx(xlsx_path: Path, sheet_name: str) -> pd.DataFrame:
 
 
 def standardize_ant_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    """Standardizes columns, spatial bounds, temporal indices, and severity labels.
+    """Standardizes columns, filters to the official DMQ boundary, and derives temporal indices and severity labels.
 
     Parameters
     ----------

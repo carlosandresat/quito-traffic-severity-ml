@@ -44,8 +44,9 @@ RAIN_POSITIVE_PCT_RANGE: tuple = (3.0, 30.0)
 
 # Minimum monthly volume of georeferenced crashes, as a share of the median month
 # of the same year. A month far below this bound signals a source defect rather
-# than a change in crash frequency: it is the check that would have caught the
-# December 2024 coordinate overwrite (auditorias/I_diciembre_2024.md).
+# than a change in crash frequency. It detects the class of defect found in
+# December 2024, whose municipal records carry copied coordinates
+# (docs/data_quality.md, section 4).
 MIN_MONTHLY_SHARE_OF_YEAR_MEDIAN: float = 0.5
 
 # Months exempt from the volume check, with the documented reason.
@@ -58,24 +59,27 @@ MONTHS_EXEMPT_FROM_VOLUME_CHECK: dict = {
 }
 
 # Low-cardinality categorical columns of the final schema scanned for a mass
-# source overwrite, the class of defect found for March 2020
-# (auditorias/G_dictamen_preparacion_modelado.md, section 12): 'JERARQUIA_DE_LA_VIA',
-# 'SERVICIO_1' and 'CONDICION_1' from the raw ad hoc scan are not part of the
-# final schema and are excluded.
+# source overwrite, the class of defect found in March 2020 (docs/data_quality.md,
+# section 5). Three raw columns scanned when the defect was found
+# ('JERARQUIA_DE_LA_VIA', 'SERVICIO_1' and 'CONDICION_1') are not part of the
+# final schema and are not scanned here.
 CATEGORY_COLLAPSE_COLUMNS: list = ["tipo_siniestro", "causa_probable", "parroquia", "zona_urbana_rural"]
 
 # Outlier threshold, in median absolute deviations from a column's own median
-# monthly modal share, ported from auditorias/G_scripts/g12_category_collapse_scan.py.
+# monthly modal share: the March 2020 overwrite stands out at this threshold, while
+# no other month of the corpus does.
 CATEGORY_COLLAPSE_MAD_THRESHOLD: float = 8.0
 
 # Minimum non-null records a month needs to enter the scan. Below this, the
 # modal share is dominated by sample noise rather than a source defect: December
-# 2024 has only 14 surviving records (Task I, D9) and its modal share is not
+# 2024 has only 14 surviving records (its municipal coordinates are voided;
+# docs/data_quality.md, section 4) and its modal share is not
 # comparable to a normal month of a few hundred.
 CATEGORY_COLLAPSE_MIN_N: int = 30
 
 # Months excluded from the check, with the documented reason. March 2020 is
-# already masked to NaN by Task J, so this check must catch a new, undocumented
+# already masked to NaN at ingestion
+# (``src.ingest_ant.mask_overwritten_march_2020_taxonomy``), so this check must catch a new, undocumented
 # overwrite rather than re-flag the one already fixed.
 CATEGORY_COLLAPSE_DOCUMENTED_EXCEPTIONS: dict = {
     "2020-03": "tipo_siniestro/causa_probable/codigo_causa masked (auditorias/J_marzo_2020.md)",
@@ -166,11 +170,10 @@ def verify_climate_coverage(df: pd.DataFrame) -> pd.DataFrame:
 def verify_no_category_collapse(df: pd.DataFrame) -> pd.DataFrame:
     """Detects a month whose categorical modal share collapses to a single value.
 
-    Permanent port of the ad hoc scan in
-    ``auditorias/G_scripts/g12_category_collapse_scan.py`` that found the March
-    2020 taxonomy overwrite (Task J): it must fail again if a future ANT
-    delivery reintroduces the same class of defect in any of
-    ``CATEGORY_COLLAPSE_COLUMNS``.
+    Permanent check for the class of defect found in March 2020, when the
+    source overwrote the crash taxonomy of a whole month (docs/data_quality.md,
+    section 5): it fails if a future ANT delivery reintroduces the same class of
+    defect in any of ``CATEGORY_COLLAPSE_COLUMNS``.
 
     Parameters
     ----------
@@ -218,7 +221,7 @@ def verify_no_category_collapse(df: pd.DataFrame) -> pd.DataFrame:
 
     assert flagged.empty, (
         "Error: Undocumented monthly category collapse detected "
-        "(auditorias/G_dictamen_preparacion_modelado.md, section 12):\n"
+        "(see docs/data_quality.md, section 5):\n"
         f"{flagged.round(2).to_string()}"
     )
     return shares

@@ -120,9 +120,9 @@ STATION_ALIASES: Dict[str, str] = {
 
 # Official boundary of the Metropolitan District of Quito (DMQ), in WGS84. It is
 # the outer boundary of the zonal administrations delimited by the municipality
-# (GADDMQ-SGCTGYP-2025-0799-M) and is built by src/build_dmq_boundary.py. It
-# replaces an earlier rectangular envelope that cut off the northern, western and
-# eastern rural parishes.
+# (GADDMQ-SGCTGYP-2025-0799-M) and is built by src/build_dmq_boundary.py. Unlike a
+# latitude-longitude rectangle, it neither cuts off the rural parishes in the
+# north, west and east of the district nor admits the neighbouring cantons.
 DMQ_BOUNDARY_PATH: Path = Path(__file__).resolve().parent / "dmq_boundary.geojson"
 
 # Meteorological parameters monitored by REMMAQ

@@ -38,7 +38,7 @@ CLIMATE_ASSIGNMENT_TYPES: List[str] = ["directa", "fallback", "sin_dato"]
 # hourly matrix follows the hour-beginning convention (mark HH:00 summarizes
 # HH:00 to HH+1:00; see ``src.ingest_remmaq.REMMAQ_HOUR_ENDING_UNTIL``), inferred
 # empirically from the diurnal cycle of solar radiation because the source does
-# not document it (auditorias/B_addendum_convencion_horaria.md). A crash at HH:mm
+# not document it (docs/data_quality.md, section 2). A crash at HH:mm
 # therefore falls within the hour summarized by mark HH:00, and no offset applies.
 REMMAQ_TIMESTAMP_OFFSET_HOURS: int = 0
 
@@ -246,9 +246,10 @@ def assign_temporal_splits(df: pd.DataFrame) -> pd.DataFrame:
     """Assigns temporal partition labels (train / val / test) to prevent data leakage.
 
     Splits:
-        - 'train': 2017 to 2024 inclusive (~85% of sample)
-        - 'val':   Full year 2025 (~9% of sample, hyperparameter calibration)
-        - 'test':  January to July 2026 (~6% of sample, strictly out-of-time evaluation)
+        - 'train': 2017 to 2024 inclusive (85.3% of the corpus)
+        - 'val':   Full year 2025 (9.2%); the year evaluated by the last
+                   expanding-origin fold and the validation year of the holdout
+        - 'test':  January to July 2026 (5.4%), evaluated once, strictly out of time
 
     Parameters
     ----------

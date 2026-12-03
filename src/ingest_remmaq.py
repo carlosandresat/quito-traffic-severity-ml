@@ -51,7 +51,7 @@ TIMESTAMP_STEP_TOLERANCE: pd.Timedelta = pd.Timedelta(seconds=1)
 # 06:00 mark and positive at the 18:00 mark), whereas later marks follow the
 # hour-beginning convention (mark HH:00 summarizes HH:00 to HH+1:00). The change
 # occurs in all nine stations and all seven parameters between 2019-06-17 19:00
-# and 2019-06-18 05:00 (auditorias/F_implementacion.md). Earlier marks are
+# and 2019-06-18 05:00 (docs/data_quality.md, section 2). Earlier marks are
 # relabelled one hour back so that the whole series follows the hour-beginning
 # convention; the hour lost at the change of convention remains missing.
 REMMAQ_HOUR_ENDING_UNTIL: pd.Timestamp = pd.Timestamp("2019-06-18 00:00:00")
