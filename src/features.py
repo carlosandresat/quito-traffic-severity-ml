@@ -16,8 +16,7 @@ The weather is that of the hourly mark before the crash hour, at the station
 that supplied the crash weather (``previous_hour_weather``). Since the hourly
 convention is hour-beginning, the mark of the crash hour summarizes the hour
 that starts then, most of it after the crash; the previous mark ends when the
-crash hour begins, so it is known at the prediction moment. On the validation
-years it lost no information against the crash-hour mark. The crash-hour
+crash hour begins, so it is known at the prediction moment. The crash-hour
 weather is a sensitivity analysis.
 
 No climate-quality indicator, cause or victim count is ever a feature. The crash
@@ -35,8 +34,8 @@ learner sees a missing-value pattern: anomalies take 0 (raw values take the
 climatological mean of their station, month and hour), precipitation takes 0
 (its training median) and wind direction takes the origin of its sine and
 cosine. A missing value marks a sensor outage, not the weather, and its
-pattern also marks periods: 1,983 of the 2,015 missing humidity readings are
-Cotocollao's in 2017-2018. Everything that depends on data (cell exposure,
+pattern also marks periods: 1,983 of the 2,015 crashes with missing humidity
+were assigned to Cotocollao in 2017-2018 (docs/data_quality.md, section 10). Everything that depends on data (cell exposure,
 climatology) is fitted on the training rows of each fold.
 """
 

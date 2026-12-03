@@ -1,8 +1,12 @@
 """Temporal evaluation schemes: expanding-origin folds and the holdout split.
 
 Random splits are never used. The main training window starts in 2017. The
-recording of non-fatal crashes by the metropolitan agency changed in 2019
-(auditorias/D_deriva_registro.md), but on the validation year of every fold,
+recording of non-fatal crashes changed in January 2019, with a second step in
+March 2020: recorded non-fatal crashes fell from 8,569 (2017) and 6,996 (2018)
+to between 2,548 and 4,493 a year in 2019-2025, while fatal crashes stayed
+between 188 and 314 a year (docs/data_quality.md, section 8). A longer window
+trades bias from the earlier regime against lower variance (Pesaran &
+Timmermann, 2007). On the validation year of every fold,
 models fitted from 2017 had a lower log loss than models fitted from 2019 for
 most learners and both configurations, so the earlier years add more than
 their drift costs; windows starting in 2019 and 2022 are sensitivity analyses.
@@ -14,9 +18,16 @@ coordinates of that month were voided.
 
 The expanding-origin folds are the main evidence of the study: with 174 fatal
 crashes in the test period alone, the 95% interval of the fatal recall spans
-about 7.4 points each way, whereas the four folds evaluate 1,083 fatal crashes.
+about 7.4 points each way (at a recall of 0.5, the widest case), whereas the
+four folds evaluate 1,083 fatal crashes.
 In every fold the last training year is the validation period, so the year a
 fold evaluates is never used to fit, select or calibrate that fold's models.
+
+References
+----------
+Pesaran, M. H., & Timmermann, A. (2007). Selection of estimation window in the
+presence of breaks. *Journal of Econometrics, 137*(1), 134-161.
+https://doi.org/10.1016/j.jeconom.2006.03.010
 """
 
 from dataclasses import dataclass

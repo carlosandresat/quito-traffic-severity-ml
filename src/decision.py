@@ -17,6 +17,12 @@ The decision stage corrects both on a validation period, in this order:
 
 Every step is fitted on the validation period only and applied unchanged to the
 evaluated period.
+
+References
+----------
+Saerens, M., Latinne, P., & Decaestecker, C. (2002). Adjusting the outputs of a
+classifier to new a priori probabilities: A simple procedure. *Neural
+Computation, 14*(1), 21-41. https://doi.org/10.1162/089976602753284446
 """
 
 from dataclasses import dataclass, field

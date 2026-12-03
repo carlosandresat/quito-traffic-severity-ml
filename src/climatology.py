@@ -2,9 +2,10 @@
 
 Most of the variance of the measured meteorological variables is determined by
 where and when a crash happens. Over the crashes of 2019–2024, station ×
-month × hour explains 77–81% of the variance of temperature, solar radiation and
-the 3-hour temperature change, 64% of humidity, 50% of wind speed and 99% of
-pressure, whereas precipitation is almost entirely departure from that mean. The
+month × hour explains 81–84% of the variance of temperature, solar radiation and
+the 3-hour temperature change, 64% of humidity, 50% of wind speed and more than
+99% of pressure (share of variance between cell means, weather of the crash-hour
+mark), whereas precipitation is almost entirely departure from that mean. The
 baseline model already knows the hour, the date and the location, so raw values
 would credit the weather with spatial and diurnal information. The enriched model
 therefore receives anomalies: the value assigned to a crash minus the climatology
