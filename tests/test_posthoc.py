@@ -317,7 +317,7 @@ def test_runs_of_refit_with_another_budget_or_with_candidates_write_files_of_the
                      f"posthoc_metadata_refit_{tag}.json"):
             assert (tmp / name).exists()
     assert (tmp / f"posthoc_candidates_{label}_r2_candidates.parquet").exists()
-    for name in ("fits", "confusions"):  # the names without replicates are no longer written
+    for name in ("fits", "confusions"):  # names without the replicates are not written
         assert not (tmp / f"posthoc_{name}_{label}.parquet").exists()
     assert not list(tmp.glob(f"posthoc_refit_*_{label}.csv")) and not list(tmp.glob(f"posthoc_metadata_refit_{label}.json"))
     # The mixture reads the run without candidates; the one with candidates does not count. A run of
@@ -353,7 +353,8 @@ def test_the_seed_mixture_refuses_runs_trained_by_different_commits(tmp_path):
     write(seed, "frozen", "xgboost")
     assert ph.run_commit(main.label, tmp_path) == "frozen"
     assert ph.same_commit([main.label, seed.label], tmp_path) == "frozen"
-    # The main run of another campaign, with the same label, cannot be mixed with the seeds.
+    # A main run trained by another version of the code, with the same label, cannot be
+    # mixed with the seeds.
     write(main, "october", "logistic-random_forest-lightgbm")
     write(main, "october", "xgboost")
     with pytest.raises(ValueError, match="different commits"):
@@ -391,7 +392,7 @@ def test_readings_apply_the_fixed_rules_to_the_interval_with_the_rule_and_the_le
         ph.fixed_readings(main.label, tmp_path)
     write(main.label, 0.0002, (-0.0067, 0.0074), (-0.0105, 0.0100))
     assert ph.fixed_readings(main.label, tmp_path)[0].empty
-    # A single baseline is not enough for the reading of §C.2.
+    # A single minimal baseline is not enough for the reading of the minimal baselines.
     write(labels["timeonly"], 0.03, (0.015, 0.045), (0.01, 0.05))
     assert ph.fixed_readings(main.label, tmp_path)[0].empty
     write(labels["spaceonly"], 0.012, (0.004, 0.02), (-0.002, 0.03))

@@ -12,8 +12,8 @@ from src.build_dmq_boundary import (
 )
 from src.utils import filter_spatial_boundary, load_boundary_rings, points_in_boundary
 
-# Rectangular envelope used before the official boundary; kept here only to check
-# that the boundary reaches the rural parishes the rectangle cut off.
+# Latitude-longitude rectangle around the district, used only to check that the
+# boundary reaches the rural parishes such a rectangle would cut off.
 FORMER_RECTANGLE = {"min_lat": -0.60, "max_lat": 0.20, "min_lon": -78.80, "max_lon": -78.20}
 
 

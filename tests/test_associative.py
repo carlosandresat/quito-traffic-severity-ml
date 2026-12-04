@@ -168,7 +168,7 @@ def test_sensitivity_tables_keep_the_main_table_and_change_what_they_say(synthet
 
 def test_main_table_on_the_integrated_dataset_is_the_one_first_run(integrated_df, remmaq_df):
     """The pre-specified table (crash-hour mark, 2019-2024 with December 2024)
-    keeps the odds ratios it had before the sensitivity tables were added."""
+    is not altered by the options of the sensitivity tables."""
     table = associative_table(integrated_df, remmaq_df)
     assert table["exposure"].drop_duplicates().tolist() == [
         "lluvia_flag", "lluvia_antecedente", "tmp_anom_sd", "hum_anom_sd", "vel_anom_sd", "rs_anom_sd", "pre_anom_sd"]

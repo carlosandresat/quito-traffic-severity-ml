@@ -326,8 +326,8 @@ def test_only_the_test_run_produces_rows_of_2026(synthetic_study):
 
 
 def test_frame_sizes_of_the_folds_and_of_the_test_on_the_integrated_dataset(integrated_df, remmaq_df):
-    """The folds keep the sizes of the runs of 30-oct-2026; the test fold leaves
-    the 14 records of December 2024 out of its fit rows."""
+    """The folds keep the sizes of the reported runs (13,692 evaluated crashes);
+    the test fold leaves the 14 records of December 2024 out of its fit rows."""
     expected = {"2017-2021->2022": (23771, 3411, 3394), "2017-2022->2023": (27182, 3394, 2769),
                 "2017-2023->2024": (30576, 2769, 3542), "2017-2024->2025": (33345, 3542, 3987),
                 "2017-2025->2026": (36887, 3987, 2356)}

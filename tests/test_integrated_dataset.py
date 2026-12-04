@@ -194,7 +194,7 @@ def test_no_category_differs_only_by_spelling(integrated_df):
 
 
 def test_march_2020_taxonomy_is_masked_end_to_end(integrated_df):
-    """Task J: the source overwrite in March 2020 must reach the integrated dataset as NaN."""
+    """The source overwrite of the March 2020 taxonomy reaches the integrated dataset as NaN."""
     march = pd.to_datetime(integrated_df["fecha"]).dt.to_period("M") == pd.Period(MASKED_TAXONOMY_MONTH)
     columns = ["tipo_siniestro", "causa_probable", "codigo_causa"]
     assert march.sum() > 0

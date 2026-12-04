@@ -37,9 +37,9 @@ def test_rain_indicator_needs_more_than_one_step_of_the_gauge_in_any_float_type(
 
 
 def test_rain_indicator_is_unchanged_on_the_integrated_dataset(integrated_df):
-    """The indicator of the processed dataset is the one the earlier threshold
-    gave on the stored column, row by row, and it is the stored rain flag; it no
-    longer changes when the column is read as float64."""
+    """The rain indicator equals ``lluvia_1h > 0.1`` on the stored column, row by
+    row, equals the stored rain flag, and is the same when the column is read as
+    float64."""
     rain = integrated_df["lluvia_1h"]
     earlier = (rain > 0.1).astype("Int8").mask(rain.isna())
     for dtype in (str(rain.dtype), "float64"):
