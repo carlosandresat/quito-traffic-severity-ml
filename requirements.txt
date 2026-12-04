@@ -1,20 +1,20 @@
-# Exact versions of the frozen modeling environment (Python 3.13.18).
+# Exact versions of the environment in which the models were trained (Python 3.13.18).
 #
-# numpy, pandas, scikit-learn, xgboost and lightgbm are the versions recorded in
-# the run metadata of the confirmatory runs of 30 October 2026. imbalanced-learn
-# and shap are the versions pinned and confirmed by the notebooks that executed
-# the runs of 30 and 31 October 2026. The remaining versions were not recorded by
-# those runs: they are the ones of the local development environment and must be
-# checked against the frozen environment before tagging.
+# numpy, pandas, scipy, pyarrow, scikit-learn, xgboost, lightgbm, shap and imbalanced-learn
+# are recorded in the metadata of every training run and match the pins below. openpyxl,
+# seaborn and folium are also the versions of that environment. matplotlib, tqdm and pytest
+# are pinned to the environment in which the data pipeline, the exploratory analysis and the
+# tests were run; the training environment had matplotlib 3.10.0, tqdm 4.67.3 and
+# pytest 8.4.2. None of these three enters a model.
 
 # Core Scientific and Data Manipulation
 numpy==2.4.6
 pandas==3.0.3
-scipy==1.17.1  # VERIFY against the Colab environment
+scipy==1.17.1
 
 # File Formats and I/O
-openpyxl==3.1.5  # VERIFY against the Colab environment
-pyarrow==25.0.1  # VERIFY against the Colab environment
+openpyxl==3.1.5
+pyarrow==25.0.1
 
 # Machine Learning & Metrics
 scikit-learn==1.9.0
@@ -24,12 +24,12 @@ shap==0.54.1
 imbalanced-learn==0.14.2
 
 # Visualization and Spatial Mapping
-matplotlib==3.10.9  # VERIFY against the Colab environment
-seaborn==0.13.2  # VERIFY against the Colab environment
-folium==0.20.0  # VERIFY against the Colab environment
+matplotlib==3.10.9
+seaborn==0.13.2
+folium==0.20.0
 
 # Utilities and Progress Monitoring
-tqdm==4.70.1  # VERIFY against the Colab environment
+tqdm==4.70.1
 
 # Testing
-pytest==9.1.1  # VERIFY against the Colab environment
+pytest==9.1.1

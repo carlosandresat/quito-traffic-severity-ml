@@ -45,6 +45,7 @@ venv.bak/
 *.swo
 
 # Datasets and processed artifacts (strict exclusion)
+# Source data are not redistributed (see README, Data availability).
 data/
 *.csv
 *.tsv
