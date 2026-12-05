@@ -4,7 +4,9 @@ Random splits are never used. The main training window starts in 2017. The
 recording of non-fatal crashes changed in January 2019, with a second step in
 March 2020: recorded non-fatal crashes fell from 8,569 (2017) and 6,996 (2018)
 to between 2,548 and 4,493 a year in 2019-2025, while fatal crashes stayed
-between 188 and 314 a year (docs/data_quality.md, section 8). A longer window
+between 188 and 314 a year (docs/data_quality.md, section 8). The 2023 count
+covers January to September and the 2024 count January to November (section
+14), so the lowest count is not that of a complete year. A longer window
 trades bias from the earlier regime against lower variance (Pesaran &
 Timmermann, 2007). On the validation year of every fold,
 models fitted from 2017 had a lower log loss than models fitted from 2019 for

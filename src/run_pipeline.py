@@ -79,8 +79,8 @@ CATEGORY_COLLAPSE_MIN_N: int = 30
 
 # Months excluded from the check, with the documented reason. March 2020 is
 # already masked to NaN at ingestion
-# (``src.ingest_ant.mask_overwritten_march_2020_taxonomy``), so this check must catch a new, undocumented
-# overwrite rather than re-flag the one already fixed.
+# (``src.ingest_ant.mask_overwritten_march_2020_taxonomy``), so this check must
+# catch a new, undocumented overwrite rather than re-flag the one already fixed.
 CATEGORY_COLLAPSE_DOCUMENTED_EXCEPTIONS: dict = {
     "2020-03": "tipo_siniestro/causa_probable/codigo_causa masked (auditorias/J_marzo_2020.md)",
 }

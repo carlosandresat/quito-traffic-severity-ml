@@ -9,7 +9,7 @@ only as the reference category, so that each exposure yields two odds ratios
   entity is not adjusted for: within the same spatial cell, a fatal crash is
   about three times as likely to be recorded by the national police as a
   non-fatal one (Mantel-Haenszel odds ratio between 2.5 and 3.1 over four
-  stratifications: 5 km cells, 2 km cells, 2 km cells × hour and cells ×
+  stratifications: 5 km cells, 2 km cells, 2 km cells × hour and 5 km cells ×
   weekday × hour, 2019-2024), so the entity depends on the outcome beyond
   location and adjusting for it would condition on a consequence of severity.
   It enters only a sensitivity model.

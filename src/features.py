@@ -35,8 +35,9 @@ climatological mean of their station, month and hour), precipitation takes 0
 (its training median) and wind direction takes the origin of its sine and
 cosine. A missing value marks a sensor outage, not the weather, and its
 pattern also marks periods: 1,983 of the 2,015 crashes with missing humidity
-were assigned to Cotocollao in 2017-2018 (docs/data_quality.md, section 10). Everything that depends on data (cell exposure,
-climatology) is fitted on the training rows of each fold.
+were assigned to Cotocollao in 2017-2018 (docs/data_quality.md, section 10).
+Everything that depends on data (cell exposure, climatology) is fitted on the
+training rows of each fold.
 """
 
 from typing import Dict, List, Optional

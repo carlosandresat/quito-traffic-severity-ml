@@ -108,10 +108,13 @@ Column names are kept in Spanish, as in the dataset.
 | 2020 | 2,827 | 188 | 6.24 |
 | 2021 | 3,179 | 232 | 6.80 |
 | 2022 | 3,124 | 270 | 7.96 |
-| 2023 | 2,548 | 221 | 7.98 |
-| 2024 | 3,276 | 280 | 7.87 |
+| 2023 (Jan–Sep) | 2,548 | 221 | 7.98 |
+| 2024 (Jan–Nov)ᵃ | 3,276 | 280 | 7.87 |
 | 2025 | 3,673 | 314 | 7.88 |
 | 2026 (Jan–Jul) | 2,182 | 174 | 7.39 |
+
+ᵃ Also includes the 14 national police records of December 2024. 2023 and 2024 are incomplete
+years (section 14), so the lowest count of 2019–2025 (2,548 in 2023) covers nine months.
 
 **Cause.** The cause of the change is not documented by the source. This repository does not attribute it to any specific administrative decision, to the pandemic, or to a fall in road crashes.
 
@@ -166,7 +169,11 @@ Share of station-hours with both temperature and precipitation, for the stations
 
 **What.** The category homologation (`config/category_mappings.py`) makes the labels consistent across years, but it cannot correct how the categories are used. The catch-all type "OTROS" grows steadily.
 
-**Figures** *(dataset)*: "OTROS" accounts for 1.17 % of the crash types in 2017 and 18.42 % in 2026; 6.22 % in train, 17.38 % in validation and 18.42 % in test. The cause "condiciones ambientales y/o atmosféricas" accounts for 3.26 % in train, 6.32 % in validation and 5.90 % in test.
+**Figures** *(dataset)*: "OTROS" accounts for 1.17 % of the crash types in 2017 and 18.42 % in
+2026; 6.25 % in train, 17.38 % in validation and 18.42 % in test. The cause "condiciones ambientales
+y/o atmosféricas" accounts for 3.28 % in train, 6.32 % in validation and 5.90 % in test. The train
+shares leave out of the denominator the 226 records of March 2020 whose taxonomy is masked
+(section 5), which leaves 36,675 records.
 
 **Handling.** The prediction instant is the occurrence of the crash. `causa_probable` and `codigo_causa` are recorded after the event, and the environmental cause is an administrative attribution of the weather that would confound the contribution of the measured weather. Neither enters any model. `tipo_siniestro` and the vehicle counts enter only the dispatch-scenario sensitivity analysis (`src/features.py`).
 
@@ -176,7 +183,12 @@ Share of station-hours with both temperature and precipitation, for the stations
 
 **Figures** *(dataset)*: 41,117 records from the municipal agency (prefix `DMQ`, 4.77 % fatal), 2,118 from the national police (prefix `PNE`, 19.59 % fatal) and 9 with other prefixes.
 
-**Handling.** The records of both entities are kept. The associative model does not adjust for the entity, because within the same 2 km cell a fatal crash is about three times as likely as a non-fatal one to be recorded by the national police (Mantel-Haenszel odds ratio 2.5–3.1, 2019–2024; `src/associative.py`). The entity therefore depends on the outcome, and adjusting for it is a sensitivity analysis.
+**Handling.** The records of both entities are kept. The associative model does not adjust for
+the entity, because within the same spatial cell a fatal crash is about three times as likely as a
+non-fatal one to be recorded by the national police. Over 2019–2024 the Mantel-Haenszel odds ratio
+is 2.50 within 5 km cells, 3.14 within 2 km cells, 2.90 within 2 km cells × hour and 2.78 within
+5 km cells × weekday × hour; the crude odds ratio is 4.57 (`src/associative.py`). The entity
+therefore depends on the outcome, and adjusting for it is a sensitivity analysis.
 
 ## 14. Months without valid data
 

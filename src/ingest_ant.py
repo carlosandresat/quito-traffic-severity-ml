@@ -75,9 +75,10 @@ MAX_CROSS_MONTH_COORDINATE_COPY_SHARE: float = 0.01
 # In March 2020, the ANT source overwrites 'TIPO_DE_SINIESTRO', 'CAUSA_PROBABLE'
 # and 'CODIGO_CAUSA' for every control entity at once: 221 of 226 Quito records
 # collapse to 'ARROLLAMIENTOS' and all 226 share one cause text and one code,
-# nationally 93.00% and 99.54% (docs/data_quality.md, section 5). Severity is unaffected because it derives from 'LESIONADOS' and
-# 'FALLECIDOS', which the overwrite does not touch. The three taxonomy columns
-# are masked to NaN for this month; no record is dropped.
+# nationally 93.00% and 99.54% (docs/data_quality.md, section 5). Severity is
+# unaffected because it derives from 'LESIONADOS' and 'FALLECIDOS', which the
+# overwrite does not touch. The three taxonomy columns are masked to NaN for
+# this month; no record is dropped.
 MASKED_TAXONOMY_MONTH: str = "2020-03"
 MASKED_TAXONOMY_COLUMNS: List[str] = ["tipo_siniestro", "causa_probable", "codigo_causa"]
 
@@ -260,8 +261,9 @@ def flag_clustered_coordinates(df: pd.DataFrame) -> pd.DataFrame:
     rather than the crash site: the twenty most repeated points gather 47 to 179
     crashes each and carry between 22 and 151 distinct street addresses, the
     phenomenon collapses after March 2022, and the fatal share is 4.15% at shared
-    coordinates against 6.42% elsewhere (docs/data_quality.md, section 7). The flag supports stratified sensitivity analyses; it is not a measure
-    of road risk.
+    coordinates against 6.42% elsewhere (docs/data_quality.md, section 7). The
+    flag supports stratified sensitivity analyses; it is not a measure of road
+    risk.
 
     Parameters
     ----------
@@ -529,7 +531,7 @@ def ingest_ant_xlsx(xlsx_path: Path, sheet_name: str) -> pd.DataFrame:
 
 
 def standardize_ant_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    """Standardizes columns, filters to the official DMQ boundary, and derives temporal indices and severity labels.
+    """Standardizes columns, filters to the DMQ boundary, and derives time and severity labels.
 
     Parameters
     ----------
