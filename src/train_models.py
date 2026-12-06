@@ -162,13 +162,13 @@ MIN_CATEGORY_FREQUENCY: int = 20
 # synthetic crash falls between the two values.
 BINARY_FEATURES: Tuple[str, ...] = ("fin_de_semana", "es_feriado", "lluvia_flag")
 
-# Smallest difference in macro F1 of interest (equivalence margin), fixed after a
-# preliminary run without the decision stage and before the confirmatory run. No
-# margin has been published for this metric in crash-severity classification:
-# 0.01 of macro F1 is 0.03 of the F1 of a single class. The weather is declared
-# equivalent to no contribution when the 90% interval of the difference lies
-# inside (-margin, +margin), which is the two one-sided tests procedure at 5%
-# (Lakens et al., 2018).
+# Smallest difference in macro F1 of interest (equivalence margin), fixed after
+# a preliminary run on the evaluated years without the decision stage, and
+# before the confirmatory run. No margin has been published for this metric in
+# crash-severity classification: 0.01 of macro F1 is 0.03 of the F1 of a single
+# class. The weather is declared equivalent to no contribution when the 90%
+# interval of the difference lies inside (-margin, +margin), which is the two
+# one-sided tests procedure at 5% (Lakens et al., 2018).
 EQUIVALENCE_MARGIN: float = 0.01
 
 # Statistics of the paired contrast: the primary one (macro F1 of the decided
