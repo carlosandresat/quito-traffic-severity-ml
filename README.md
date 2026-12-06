@@ -85,8 +85,9 @@ was injured, and 0 otherwise:
   attended, so they enter only a dispatch-scenario sensitivity analysis. The probable cause is
   recorded afterwards and is partly an administrative attribution of the weather, so it enters no
   model.
-- **Weather as anomalies.** Station, month and hour account for most of the variance of
-  temperature, radiation, humidity, wind and pressure, and the baseline already knows all three.
+- **Weather as anomalies.** Station, month and hour account for between half and nearly all of
+  the variance of temperature, radiation, humidity, wind and pressure, and the baseline already
+  knows all three.
   Raw values would credit the weather block with diurnal, seasonal and spatial information. The
   enriched model therefore receives departures from a station × month × hour climatology fitted
   on the hourly series of the training years of each fold, so the contribution of the weather is
@@ -102,7 +103,8 @@ was injured, and 0 otherwise:
 - **No data-quality indicators as features.** How the weather was assigned (direct or fallback),
   how many variables are missing, the altitude of the supplying station and the distance to it
   carry no severity signal of their own, but they differ between periods because station outages
-  differ between years. They are used for weighting and stratification only.
+  differ between years. They are used only to define a sensitivity subset (directly assigned
+  weather) and strata of the results.
 - **Selection on the validation year, never on the evaluated year.** Choosing the learner, its
   hyperparameters or the decision rule on the data that measure performance would bias that
   measure (Varma & Simon, 2006). In every fold the last training year plays the role that 2025
@@ -290,8 +292,8 @@ pip install -r requirements.txt
 
 - **Frozen code.** Every model run and every analysis of the thesis was executed from commit
   `ed8e170`, which carries the tags `freeze-training-v1` (model runs) and `freeze-analysis-v1`
-  (analyses on the saved predictions and SHAP). Later commits change documentation and comments
-  only.
+  (analyses on the saved predictions and SHAP). Later commits change documentation,
+  comments and the text of one error message only.
 - **Environment.** Python 3.13.18 with the versions of `requirements.txt`; the models were trained
   on an AMD EPYC 7B12 processor with 8 cores and no GPU, with XGBoost on 4 fixed threads.
 - **Exact reproduction requires the same class of machine.** Within one class of machine the
@@ -325,10 +327,11 @@ place them as follows:
 
 - **ANT crash records** (Agencia Nacional de Tránsito, n.d.): https://www.ant.gob.ec/estadisticas/
   → `data/raw/transito/ANT/`.
-- **REMMAQ hourly series** (Secretaría de Ambiente del Distrito Metropolitano de Quito, n.d.;
-  accessed 16 September 2026): https://datosambiente.quito.gob.ec → `data/raw/clima/REMMAQ/`.
-- **Zonal administrations** (Geoportal Metropolitano de Quito; accessed 24 October 2026):
-  https://geoportal.quito.gob.ec/ → `data/raw/limites/`, needed only to rebuild the boundary.
+- **REMMAQ hourly series** (Secretaría de Ambiente del Distrito Metropolitano de Quito, n.d.):
+  https://datosambiente.quito.gob.ec → `data/raw/clima/REMMAQ/`.
+- **Zonal administrations** (Secretaría General de Coordinación Territorial, Gobernabilidad y
+  Participación, 2025): https://geoportal.quito.gob.ec/ → `data/raw/limites/`, needed only to
+  rebuild the boundary.
 
 The ingestion modules also accept `data/raw/ANT`, `data/raw/REMMAQ` and
 `../datasets/<transito|clima>/`. After `python src/run_pipeline.py`, the SHA-256 of the two
@@ -531,8 +534,13 @@ reference is given in machine-readable form in [`CITATION.cff`](CITATION.cff).
 The code and documentation of this repository are released under the MIT License (see
 [`LICENSE`](LICENSE)). The license does not extend to the ANT and REMMAQ source data, which are
 not redistributed here and remain subject to the terms of their publishers (section 9).
+`config/dmq_boundary.geojson` is derived from the delimitation of the zonal administrations
+published by the Municipio del Distrito Metropolitano de Quito and remains subject to its terms.
 
 ## References
+
+Agencia Nacional de Tránsito. (n.d.). *Estadísticas de siniestros de tránsito: Reportes
+nacionales* [Data set]. https://www.ant.gob.ec/estadisticas/
 
 Lakens, D., Scheel, A. M., & Isager, P. M. (2018). Equivalence testing for psychological
 research: A tutorial. *Advances in Methods and Practices in Psychological Science, 1*(2),
@@ -546,6 +554,15 @@ https://doi.org/10.1038/s42256-019-0138-9
 Saerens, M., Latinne, P., & Decaestecker, C. (2002). Adjusting the outputs of a classifier to new
 a priori probabilities: A simple procedure. *Neural Computation, 14*(1), 21–41.
 https://doi.org/10.1162/089976602753284446
+
+Secretaría de Ambiente del Distrito Metropolitano de Quito. (n.d.). *Red Metropolitana de Monitoreo
+Atmosférico de Quito (REMMAQ): Portal de datos ambientales* [Data set]. Retrieved September 16,
+2026, from https://datosambiente.quito.gob.ec
+
+Secretaría General de Coordinación Territorial, Gobernabilidad y Participación. (2025).
+*Delimitación de las administraciones zonales, oficializada mediante memorando
+GADDMQ-SGCTGYP-2025-0799-M* [Geographic data set]. Municipio del Distrito Metropolitano de Quito,
+Geoportal Metropolitano de Quito. Retrieved October 24, 2026, from https://geoportal.quito.gob.ec/
 
 Varma, S., & Simon, R. (2006). Bias in error estimation when using cross-validation for model
 selection. *BMC Bioinformatics, 7*, Article 91. https://doi.org/10.1186/1471-2105-7-91
