@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: >-
+  If you use this code, please cite the master's thesis listed under preferred-citation.
+type: software
+title: "Weather and Crash Severity in Quito: ANT Crash Records and REMMAQ Hourly Weather"
+authors:
+  - family-names: Arévalo Torres
+    given-names: Carlos Andrés
+    affiliation: Universidad Internacional del Ecuador
+  - family-names: Venegas Espinosa
+    given-names: Marcela Azucena
+    affiliation: Universidad Internacional del Ecuador
+  - family-names: Erazo Enriquez
+    given-names: Johana Katerine
+    affiliation: Universidad Internacional del Ecuador
+  - family-names: Mena Vélez
+    given-names: Luis Adrián
+    affiliation: Universidad Internacional del Ecuador
+repository-code: "https://github.com/carlosandresat/quito-traffic-severity-ml"
+license: MIT
+keywords:
+  - road safety
+  - crash severity
+  - weather
+  - machine learning
+  - Quito
+preferred-citation:
+  type: thesis
+  thesis-type: "Master's thesis"
+  title: >-
+    Aprendizaje automático para predecir severidad de siniestros en Quito utilizando datos
+    ANT y REMMAQ
+  authors:
+    - family-names: Arévalo Torres
+      given-names: Carlos Andrés
+    - family-names: Venegas Espinosa
+      given-names: Marcela Azucena
+    - family-names: Erazo Enriquez
+      given-names: Johana Katerine
+    - family-names: Mena Vélez
+      given-names: Luis Adrián
+  institution:
+    name: Universidad Internacional del Ecuador
+  year: 2026

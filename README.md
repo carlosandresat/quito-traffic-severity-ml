@@ -514,19 +514,23 @@ quito-traffic-severity-ml/
 │   ├── figures/                # Exploratory figures (300 dpi) and map
 │   ├── tables/                 # LaTeX tables
 │   └── modeling/               # Run outputs (not versioned)
-└── data/                       # Not versioned: raw/, processed/, modeling/
+├── data/                       # Not versioned: raw/, processed/, modeling/
+├── LICENSE                     # MIT License
+└── CITATION.cff                # Citation metadata
 ```
 
 ---
 
 ## 14. Citation and license
 
-Until a citation file is added, cite the thesis: Arévalo Torres, C. A., Venegas Espinosa, M. A.,
-Erazo Enriquez, J. K., & Mena Vélez, L. A. (2026). *Aprendizaje automático para predecir
-severidad de siniestros en Quito utilizando datos ANT y REMMAQ* [Master's thesis, Universidad
-Internacional del Ecuador].
+Cite the thesis: Arévalo Torres, C. A., Venegas Espinosa, M. A., Erazo Enriquez, J. K., &
+Mena Vélez, L. A. (2026). *Aprendizaje automático para predecir severidad de siniestros en Quito
+utilizando datos ANT y REMMAQ* [Master's thesis, Universidad Internacional del Ecuador]. The same
+reference is given in machine-readable form in [`CITATION.cff`](CITATION.cff).
 
-No license file is included yet; until one is added, the authors reserve all rights to the code.
+The code and documentation of this repository are released under the MIT License (see
+[`LICENSE`](LICENSE)). The license does not extend to the ANT and REMMAQ source data, which are
+not redistributed here and remain subject to the terms of their publishers (section 9).
 
 ## References
 
