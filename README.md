@@ -322,8 +322,9 @@ pip install -r requirements.txt
 ## 9. Data availability
 
 The source data are public, but they are not redistributed here: no raw file, processed dataset
-or prediction file is versioned (`.gitignore`). The only exception is the record-level content of
-the interactive map described at the end of this section. To rebuild the dataset, download the
+or prediction file is versioned (`.gitignore`). The only exceptions are the record-level content
+of the interactive map described at the end of this section and the first three rows of the
+integrated dataset printed in the exploratory notebook. To rebuild the dataset, download the
 sources and place them as follows:
 
 - **ANT crash records** (Agencia Nacional de Tránsito, n.d.): https://www.ant.gob.ec/estadisticas/
@@ -541,8 +542,8 @@ reference is given in machine-readable form in [`CITATION.cff`](CITATION.cff).
 
 The code and documentation of this repository are released under the MIT License (see
 [`LICENSE`](LICENSE)). The license does not extend to the ANT and REMMAQ source data, which are
-not redistributed here except for the content of the interactive map (section 9) and remain
-subject to the terms of their publishers.
+not redistributed here, except for the content of the interactive map and the exploratory
+notebook (section 9), and remain subject to the terms of their publishers.
 `config/dmq_boundary.geojson` is derived from the delimitation of the zonal administrations
 published by the Municipio del Distrito Metropolitano de Quito and remains subject to its terms.
 
