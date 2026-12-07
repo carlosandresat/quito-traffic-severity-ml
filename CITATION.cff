@@ -7,14 +7,14 @@ authors:
   - family-names: Arévalo Torres
     given-names: Carlos Andrés
     affiliation: Universidad Internacional del Ecuador
-  - family-names: Venegas Espinosa
-    given-names: Marcela Azucena
-    affiliation: Universidad Internacional del Ecuador
   - family-names: Erazo Enriquez
     given-names: Johana Katerine
     affiliation: Universidad Internacional del Ecuador
   - family-names: Mena Vélez
     given-names: Luis Adrián
+    affiliation: Universidad Internacional del Ecuador
+  - family-names: Venegas Espinosa
+    given-names: Marcela Azucena
     affiliation: Universidad Internacional del Ecuador
 repository-code: "https://github.com/carlosandresat/quito-traffic-severity-ml"
 license: MIT
@@ -33,12 +33,12 @@ preferred-citation:
   authors:
     - family-names: Arévalo Torres
       given-names: Carlos Andrés
-    - family-names: Venegas Espinosa
-      given-names: Marcela Azucena
     - family-names: Erazo Enriquez
       given-names: Johana Katerine
     - family-names: Mena Vélez
       given-names: Luis Adrián
+    - family-names: Venegas Espinosa
+      given-names: Marcela Azucena
   institution:
     name: Universidad Internacional del Ecuador
   year: 2026

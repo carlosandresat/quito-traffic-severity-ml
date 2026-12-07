@@ -7,8 +7,8 @@ a crash-level dataset that links the road crashes recorded by the Agencia Nacion
 Metropolitana de Monitoreo Atmosférico de Quito (REMMAQ), and tests whether the observed weather
 improves the prediction of crash severity beyond the hour, the date and the place.
 
-**Authors:** Carlos Andrés Arévalo Torres, Marcela Azucena Venegas Espinosa, Johana Katerine Erazo
-Enriquez and Luis Adrián Mena Vélez. Maestría en Ciencia de Datos y Máquinas de Aprendizaje con
+**Authors:** Carlos Andrés Arévalo Torres, Johana Katerine Erazo Enriquez, Luis Adrián Mena Vélez
+and Marcela Azucena Venegas Espinosa. Maestría en Ciencia de Datos y Máquinas de Aprendizaje con
 Mención en Inteligencia Artificial, Universidad Internacional del Ecuador (UIDE).
 
 ---
@@ -535,10 +535,10 @@ quito-traffic-severity-ml/
 
 ## 14. Citation and license
 
-Cite the thesis: Arévalo Torres, C. A., Venegas Espinosa, M. A., Erazo Enriquez, J. K., &
-Mena Vélez, L. A. (2026). *Aprendizaje automático para predecir severidad de siniestros en Quito
-utilizando datos ANT y REMMAQ* [Master's thesis, Universidad Internacional del Ecuador]. The same
-reference is given in machine-readable form in [`CITATION.cff`](CITATION.cff).
+Cite the thesis: Arévalo Torres, C. A., Erazo Enriquez, J. K., Mena Vélez, L. A., &
+Venegas Espinosa, M. A. (2026). *Aprendizaje automático para predecir severidad de siniestros en
+Quito utilizando datos ANT y REMMAQ* [Master's thesis, Universidad Internacional del Ecuador]. The
+same reference is given in machine-readable form in [`CITATION.cff`](CITATION.cff).
 
 The code and documentation of this repository are released under the MIT License (see
 [`LICENSE`](LICENSE)). The license does not extend to the ANT and REMMAQ source data, which are
